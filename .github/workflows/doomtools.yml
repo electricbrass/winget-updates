@@ -26,6 +26,9 @@ jobs:
 
           CURRENT=$(cat doomtools-version)
 
+          WINGET_VERSION="${VERSION//./-}"
+          echo "winget_version=${WINGET_VERSION}" >> "$GITHUB_OUTPUT"
+
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
@@ -56,7 +59,7 @@ jobs:
         uses: vedantmgoyal9/winget-releaser@main
         with:
           identifier: MTrop.DoomTools
-          version: ${{ steps.release.outputs.version }}
+          version: ${{ steps.release.outputs.winget_version }}
           release-tag: ${{ steps.release.outputs.tag }}
           release-repository: MTrop/DoomTools
           installers-regex: '^doomtools-setup-jre-.*\.exe$'
